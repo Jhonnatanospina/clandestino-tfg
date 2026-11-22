@@ -8,11 +8,11 @@ Android Developers. (2026b, 26 de febrero). *Asynchronous work with Java threads
 
 Android Developers. (2026c, 5 de octubre). *Guide to app architecture*. https://developer.android.com/topic/architecture
 
-Android Developers. (2026d, 28 de agosto). *Network security configuration*. https://developer.android.com/privacy-and-security/security-config
-
 Booksy. (s. f.). *Precios*. Recuperado el 16 de octubre de 2026 de https://biz.booksy.com/es-es/precios
 
-Calendly. (s. f.). *Pricing*. Recuperado el 16 de octubre de 2026 de https://calendly.com/pricing
+Calendly. (s. f.-a). *How to set meeting limits*. Recuperado el 11 de noviembre de 2026 de https://calendly.com/help/how-to-set-meeting-limits
+
+Calendly. (s. f.-b). *Pricing*. Recuperado el 16 de octubre de 2026 de https://calendly.com/pricing
 
 Comisión Nacional de los Mercados y la Competencia. (2026, 22 de mayo). *Instagram y TikTok, las redes sociales que más crecieron en España en 2025* [Nota de prensa]. https://cnmc.es/prensa/panel-hogares-ott-internet-20260522
 
@@ -36,8 +36,6 @@ OWASP Mobile Application Security. (2024). *OWASP Mobile Application Security Ve
 
 Real Decreto 450/2010, de 16 de abril, por el que se establece el título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma y se fijan sus enseñanzas mínimas. *Boletín Oficial del Estado*, núm. 123, de 20 de mayo de 2010, pp. 43776-43846. https://www.boe.es/eli/es/rd/2010/04/16/450
 
-Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos). *Diario Oficial de la Unión Europea*, L 119, de 4 de mayo de 2016, pp. 1-88. https://eur-lex.europa.eu/eli/reg/2016/679/oj
-
 Schwaber, K. y Sutherland, J. (2020). *La Guía Scrum: La guía definitiva de Scrum: Las reglas del juego* (D. Martin y D. Tardini, Trads.). https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Spanish-European.pdf
 
 Setmore. (s. f.). *Pricing for appointment scheduling software*. Recuperado el 16 de octubre de 2026 de https://www.setmore.com/pricing
@@ -47,5 +45,3 @@ Sheffer, Y., Hardt, D. y Jones, M. (2020). *JSON Web Token best current practice
 Square. (s. f.). *Citas Square: Precios*. Recuperado el 16 de octubre de 2026 de https://squareup.com/es/es/appointments/pricing
 
 Treatwell. (s. f.). *Precios Treatwell Connect: paga 0% por clientes fieles*. Recuperado el 16 de octubre de 2026 de https://www.treatwell.es/partners/precios/
-
-[completar: si el título que cursa el alumno es el actualizado, sustituir el Real Decreto 450/2010 por el Real Decreto 405/2023, de 29 de mayo (*Boletín Oficial del Estado*, núm. 132, de 3 de junio de 2023, pp. 79000-79096, https://www.boe.es/eli/es/rd/2023/05/29/405), y cambiar la cita del apartado 3.1. Borrar esta nota antes de entregar.]

@@ -34,7 +34,7 @@ CAPITULOS = [
 ]
 ANEXOS = [
     'anexo-1-instalacion.md', 'anexo-2-usuario.md', 'anexo-3-diseno.md',
-    'anexo-4-pruebas.md', 'anexo-5-diario.md',
+    'anexo-4-pruebas.md',
 ]
 
 # El resumen y el abstract van numerados como en el índice de la plantilla.
@@ -48,6 +48,10 @@ EMU_POR_TWIP = 635
 EMU_POR_CM = 360000
 
 NUMERO_VINETAS = 2  # lista de viñetas que ya trae la plantilla
+
+# Títulos de nivel 1 a 3 en orden, para rellenar el índice sin abrir Word.
+TITULOS = []
+PAGINAS = {}  # texto del título -> página, se carga de paginas.json si existe
 
 PATRON_PIE = re.compile(r'^\*(Figura|Tabla) ((?:[IVX]+\.)?\d+)\. (.*)\*$')
 PATRON_FUENTE_GRUPO = re.compile(r'^\*Fuente de las figuras (.+?): elaboración propia\.\*$')
@@ -314,7 +318,9 @@ def tabla_datos(filas):
             contenido = parrafo(en_linea(texto, negrita=cabecera, tamano=20),
                                 interlineado=240, alineacion='left')
             celdas.append(celda(contenido, ancho, abajo=4 if cabecera else None))
-        propiedades = '<w:trPr><w:tblHeader/></w:trPr>' if cabecera else '<w:trPr><w:cantSplit/></w:trPr>'
+        # Permitir el salto de fila evita que LibreOffice oculte el resto de
+        # una tabla cuando una fila indivisible no cabe al final de la página.
+        propiedades = '<w:trPr><w:tblHeader/></w:trPr>' if cabecera else ''
         filas_xml.append(f'<w:tr>{propiedades}{"".join(celdas)}</w:tr>')
     return tabla_xml(anchos, filas_xml)
 
@@ -351,7 +357,8 @@ def tabla_figuras(filas, imagenes):
                                         despues=80, interlineado=240, alineacion='left'))
             imagen = PATRON_IMAGEN.match(texto)
             if imagen:
-                dibujo = imagenes.dibujo(imagen.group(2), (ancho - 300) / 567, alto_max,
+                limite = float(imagen.group(3).replace(',', '.')) if imagen.group(3) else alto_max
+                dibujo = imagenes.dibujo(imagen.group(2), (ancho - 300) / 567, limite,
                                          descripcion=imagen.group(1))
                 contenido += parrafo(dibujo, alineacion='center', interlineado=240)
             elif texto:
@@ -482,13 +489,16 @@ class Capitulo:
             if not m and texto in NUMERO_SIN_NUMERO:
                 texto = f'{NUMERO_SIN_NUMERO[texto]} {texto}'
         estilo = {1: 'Ttulo1', 2: 'Ttulo2', 3: 'Ttulo3'}.get(nivel, 'Ttulo3')
+        if nivel <= 3:
+            TITULOS.append((nivel, texto))
         # La guía pide hoja nueva para el resumen, el abstract y la introducción, y
         # la plantilla la pone también antes de la bibliografía y de los anexos.
         # Del capítulo 4 al 8 el texto sigue seguido, porque la memoria tiene que
         # caber en 15-20 páginas y cada salto dejaba media hoja en blanco.
         capitulo_seguido = re.match(r'^[4-8]\.\s', texto) is not None
-        nueva_hoja = (nivel == 1 and not capitulo_seguido) or (
-            self.en_anexos and nivel == 2 and not self.sigue_en_la_hoja)
+        # Los anexos van seguidos, sin hoja nueva cada uno: la memoria completa
+        # tiene que quedar en unas 25 páginas.
+        nueva_hoja = nivel == 1 and not capitulo_seguido
         self.xml.append(parrafo(en_linea(texto), estilo=estilo, salto_antes=nueva_hoja))
 
     def texto(self, nivel, texto, anterior):
@@ -498,9 +508,9 @@ class Capitulo:
                                     primera=SANGRIA, antes=240))
             return
         if self.modo == 'bibliografia' and not texto.startswith('[completar'):
-            # Referencias APA: sangría francesa y doble espacio, alineadas a la izquierda.
+            # Sangría francesa y alineación izquierda; se mantiene el 1,15 ya adoptado.
             self.xml.append(parrafo(en_linea(texto), izquierda=SANGRIA, colgante=SANGRIA,
-                                    interlineado=480, alineacion='left'))
+                                    interlineado=276, alineacion='left').replace('<w:pPr>', '<w:pPr><w:keepLines/>'))
             return
         if texto.startswith('[completar'):
             self.xml.append(parrafo(en_linea(texto), antes=120, despues=120))
@@ -571,24 +581,37 @@ class Capitulo:
 
 # ----------------------------------------------------------- piezas fijas
 
+def entrada_indice(nivel, texto, primera=False, ultima=False):
+    """Una línea del índice, con puntos y el número de página a la derecha.
+
+    Todas las líneas forman un único campo TOC, para que Word pueda
+    actualizarlo, pero ya llevan el resultado calculado."""
+    pagina = PAGINAS.get(texto, 0)
+    contenido = ''
+    if primera:
+        contenido += ('<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+                      '<w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r>'
+                      '<w:r><w:fldChar w:fldCharType="separate"/></w:r>')
+    contenido += run(texto, tamano=20) + '<w:r><w:tab/></w:r>' + run(str(pagina), tamano=20)
+    if ultima:
+        contenido += '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
+    ppr = ('<w:pPr><w:pStyle w:val="TDC%d"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="%d"/></w:tabs>'
+           '<w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr>' % (nivel, ANCHO_UTIL))
+    return f'<w:p>{ppr}{contenido}</w:p>'
+
+
 def indice():
-    return (
-        parrafo(run('ÍNDICE', negrita=True), estilo='TtuloTDC', salto_antes=True)
-        + parrafo(
-            '<w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r>'
-            '<w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r>'
-            '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
-            + run('Abre el documento en Word y actualiza el índice.')
-            + '<w:r><w:fldChar w:fldCharType="end"/></w:r>',
-            estilo='TDC1')
-    )
+    entradas = ''.join(
+        entrada_indice(n, t, primera=k == 0, ultima=k == len(TITULOS) - 1)
+        for k, (n, t) in enumerate(TITULOS))
+    return parrafo(run('ÍNDICE', negrita=True), estilo='TtuloTDC', salto_antes=True) + entradas
 
 
 def introduccion_anexos():
-    texto = ('Estos son los cinco anexos de la memoria. Los dos primeros, el manual de '
-             'instalación y el manual de usuario, son los que exige la guía. Los otros tres '
-             'amplían el diseño técnico, recogen las pruebas hechas a mano y guardan el diario '
-             f'de desarrollo. El código fuente completo está en el repositorio público {REPOSITORIO}.')
+    texto = ('Los anexos I y II contienen los manuales obligatorios; el III resume el diseño y el IV, '
+             'las pruebas manuales. Las versiones completas, el diario y el código están en '
+             f'{REPOSITORIO}.')
+    TITULOS.append((1, '10. Anexos'))
     return (parrafo(run('10. Anexos'), estilo='Ttulo1', salto_antes=True)
             + parrafo(en_linea(texto), primera=SANGRIA))
 
@@ -698,7 +721,8 @@ def generar(plantilla, salida):
     final = documento.rindex('<w:sectPr')
     cuerpo = documento[inicio:final]
     seccion = documento[final:]
-    nuevo = documento[:inicio] + portada(cuerpo) + indice() + cuerpo_memoria(imagenes) + seccion
+    texto_cuerpo = cuerpo_memoria(imagenes)  # primero, para conocer los títulos del índice
+    nuevo = documento[:inicio] + portada(cuerpo) + indice() + texto_cuerpo + seccion
     partes['word/document.xml'] = nuevo.encode('utf-8')
 
     partes['word/styles.xml'] = estilos(partes['word/styles.xml'].decode('utf-8')).encode('utf-8')
@@ -723,6 +747,11 @@ def generar(plantilla, salida):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
-        sys.exit('Uso: python generar_word.py <plantilla.docx> <salida.docx>')
+    if len(sys.argv) not in (3, 4):
+        sys.exit('Uso: python generar_word.py <plantilla.docx> <salida.docx> [paginas.json]')
+    import json
+    if len(sys.argv) == 4 and Path(sys.argv[3]).exists():
+        PAGINAS.update(json.loads(Path(sys.argv[3]).read_text(encoding='utf-8')))
     generar(sys.argv[1], sys.argv[2])
+    Path(sys.argv[2]).with_suffix('.titulos.json').write_text(
+        json.dumps(TITULOS, ensure_ascii=False), encoding='utf-8')

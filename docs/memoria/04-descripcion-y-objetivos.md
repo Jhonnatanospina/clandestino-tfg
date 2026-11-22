@@ -2,13 +2,9 @@
 
 ## 4.1 Descripción del prototipo
 
-El prototipo tiene tres piezas que se comunican por la red local del ordenador de desarrollo. La **app Android**, en Java con vistas XML y Material 3, sigue el patrón MVVM, funciona desde Android 8.0 (API 26) y es lo único que ven los usuarios. La **API REST**, en Java 21 sobre el servidor HTTP del JDK y sin frameworks, recibe peticiones en JSON, aplica las reglas del negocio y es la única que entra en la **base de datos MySQL 9.7**, que guarda usuarios, invitaciones, horarios, excepciones de calendario y citas en cinco tablas.
+El prototipo tiene tres piezas. La **app Android** está escrita en Java con vistas XML, Material 3 y el patrón MVVM, y funciona desde Android 8.0 (API 26). La **API REST**, en Java 21 sobre el servidor HTTP del JDK y sin frameworks, aplica las reglas del negocio y es la única que accede a **MySQL 9.7**, donde se guardan usuarios, invitaciones, horarios, excepciones y citas en cinco tablas.
 
-La app reconoce dos tipos de usuario y muestra a cada uno su panel con una barra de navegación inferior. El **cliente** entra con su @usuario y su contraseña, y mientras no está aprobado ve una pantalla de espera. Después tiene tres pestañas. En «Mis citas» ve sus citas con su estado y cancela las que siguen activas, en «Pedir cita» elige un día de las dos próximas semanas y una hora libre, y en «Ajustes» cambia el tema y cierra la sesión.
-
-El **barbero** tiene cuatro pestañas. En «Solicitudes» confirma cada cita pendiente con la hora pedida o con otra, o la rechaza. En «Agenda» ve las citas confirmadas por semanas, marca si el cliente vino y mete a mano la cita de quien llama por teléfono. En «Horarios» fija el tramo y el cupo de cada día y cierra días por vacaciones, y en «Clientes» genera códigos de invitación y aprueba o bloquea a cada cliente.
-
-Solo las citas pendientes y confirmadas ocupan hueco y cuentan para el cupo, así que cancelar o rechazar una cita libera su hora en ese momento. El diagrama de estados completo está en la figura III.19 del anexo III.
+El **cliente** se registra con una invitación, espera a que lo aprueben, consulta sus citas y reserva dentro de las dos próximas semanas. El **barbero** aprueba o bloquea clientes, confirma o rechaza solicitudes, mira la agenda, registra si el cliente vino y crea citas a mano. También fija horarios, cupos, vacaciones y aperturas extra. Solo las citas pendientes y confirmadas ocupan hueco y cuentan para el cupo, así que cancelar o rechazar una cita libera su hora. Las pantallas se explican en el anexo II, y los estados y las restricciones en el III.
 
 ## 4.2 Objetivo general
 

@@ -60,7 +60,7 @@ api/       http, servicio, repositorio, modelo, seguridad, herramientas
 android/   ui (acceso, cliente, admin), modelovista, datos, modelo, utilidades
 database/  schema.sql, seed.sql, pruebas-esquema.sql
 scripts/   arranque de MySQL y de la base de datos (Windows)
-docs/      memoria, diagramas, mockups, capturas y presentación
+docs/      memoria, diseño, diagramas, mockups y capturas
 ```
 
 La tabla 3 recoge las clases que llevan la lógica, y la figura 4 resume las clases de negocio de la API. Los diagramas completos están en `docs/diagramas`.

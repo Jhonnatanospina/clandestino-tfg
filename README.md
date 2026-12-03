@@ -9,7 +9,7 @@ Arquitectura: app Android (Java, vistas XML, Material 3, MVVM) → API REST en J
 Prototipo P1 terminado y probado en el emulador, más la cita que el barbero crea a mano, que es la primera función de la segunda fase:
 
 - 97 pruebas de la API, 26 de la app y 21 del esquema, todas en verde.
-- Memoria en borrador, presentación de la defensa y guion del vídeo.
+- Memoria del proyecto con sus cuatro anexos.
 
 ## Carpetas
 
@@ -23,7 +23,6 @@ Prototipo P1 terminado y probado en el emulador, más la cita que el barbero cre
 | `docs/diagramas/` · `docs/mockups/` | Diagramas y mockups en draw.io, con los scripts que los generan |
 | `docs/capturas/` | Capturas de la app en el emulador |
 | `docs/memoria/` | Memoria del proyecto y anexos |
-| `docs/presentacion/` | Presentación de la defensa y su generador |
 
 ## Puesta en marcha (Windows)
 

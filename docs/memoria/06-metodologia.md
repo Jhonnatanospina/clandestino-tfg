@@ -8,7 +8,7 @@ De Scrum (Schwaber y Sutherland, 2020) tomé la lista de trabajo por prioridad, 
 
 ## 6.2 Planificación y tareas
 
-Repartí el trabajo en las cuatro etapas que pide la guía (figura 5 y tabla 4). El diagrama resume el calendario registrado hasta el 17 de octubre de 2026, y el cierre discontinuo es la previsión inicial, pendiente de ajustar a la fecha de entrega.
+Repartí el trabajo en las cuatro etapas que pide la guía (figura 5 y tabla 4). El diagrama resume el calendario registrado hasta el 17 de octubre de 2026, y el cierre discontinuo es la previsión que hice entonces. El cierre real se alargó hasta diciembre por las correcciones de la entrega de seguimiento.
 
 ![Figura 5. Diagrama de Gantt](figuras/08-gantt-resumen.png "alto 4.5")
 
@@ -24,11 +24,11 @@ Repartí el trabajo en las cuatro etapas que pide la guía (figura 5 y tabla 4).
 
 *Tabla 4. Estimación de dedicación por etapas. Fuente: elaboración propia.*
 
-Compaginé el proyecto con el trabajo, con unas 3 horas al día entre semana y entre 2 y 4 en total durante cada fin de semana, es decir, entre 17 y 19 horas semanales. Para unos 30 días eso da entre 74 y 82 horas, y la tabla usa 78 como estimación central. El reparto por etapas es aproximado, no sale de un registro horario. El diario de desarrollo, con los hitos por fechas y los problemas que más me enseñaron, está en el repositorio (`docs/memoria/anexos-completos`).
+Compaginé el proyecto con el trabajo, con unas 3 horas al día entre semana y entre 2 y 4 en total durante cada fin de semana, es decir, entre 17 y 19 horas semanales. Para unos 30 días eso da entre 74 y 82 horas, y la tabla usa 78 como estimación central. El reparto por etapas es aproximado, no sale de un registro horario. El diario de desarrollo, con los problemas que más me enseñaron, se resume en el apartado 7.5.
 
 ## 6.3 Control de versiones y copias de seguridad
 
-El proyecto está en el repositorio público https://github.com/Jhonnatanospina/clandestino-tfg, en la rama `main`. Las claves están en un `.env` excluido con `.gitignore` y solo se sube un `.env.example`. La base de datos se reconstruye desde `database/schema.sql` y `database/seed.sql`, pero eso no recupera las citas y los clientes añadidos después, así que antes de usar la aplicación con datos reales habrá que guardar exportaciones periódicas con `mysqldump` fuera de la carpeta de trabajo. Esa automatización queda para la segunda fase.
+El código está en un repositorio público de GitHub y se trabaja siempre sobre la rama `main`. La dirección es https://github.com/Jhonnatanospina/clandestino-tfg. Las claves están en un `.env` excluido con `.gitignore` y solo se sube un `.env.example`. La base de datos se reconstruye desde `database/schema.sql` y `database/seed.sql`, pero eso no recupera las citas y los clientes añadidos después, así que antes de usar la aplicación con datos reales habrá que guardar exportaciones periódicas con `mysqldump` fuera de la carpeta de trabajo. Esa automatización queda para la segunda fase.
 
 ## 6.4 Módulos del ciclo aplicados
 

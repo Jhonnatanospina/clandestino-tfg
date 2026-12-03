@@ -28,7 +28,7 @@ Para los de seguridad tomé como referencia OWASP MASVS 2.1.0 (OWASP Mobile Appl
 
 El caso más delicado aparece cuando dos clientes piden cita para el mismo día a la vez. El índice único impide dos citas activas a la misma hora (apartado 5.2), pero ningún índice cuenta filas, así que no puede impedir que se supere el cupo: si dos peticiones cuentan las citas del día al mismo tiempo, las dos ven sitio y las dos insertan.
 
-`ServicioCitas` lo resuelve con un bloque `synchronized` sobre un cerrojo por fecha guardado en un `ConcurrentHashMap`. Dentro van, en una sola transacción, la cuenta de citas activas, la inserción y el `COMMIT`. Las peticiones del mismo día se ponen en fila y las de días distintos no se esperan. Si aun así llegaran dos citas a la misma hora, MySQL las frena con el error 1062, que la API traduce a `409 hueco_ocupado`. El núcleo está en `ServicioCitas`, donde el bloque `synchronized` toma el cerrojo de la fecha y, ya dentro de la transacción, se cuenta antes de insertar.
+`ServicioCitas` lo resuelve con un bloque `synchronized` sobre un cerrojo por fecha guardado en un `ConcurrentHashMap`. Dentro van, en una sola transacción, la cuenta de citas activas, la inserción y el `COMMIT`. Las peticiones del mismo día se ponen en fila y las de días distintos no se esperan. Si aun así llegaran dos citas a la misma hora, MySQL las frena con el error 1062, que la API traduce a `409 hueco_ocupado`. El fragmento siguiente es el núcleo del método `pedir`.
 
 ```java
 synchronized (cerrojos.computeIfAbsent(fecha, f -> new Object())) {

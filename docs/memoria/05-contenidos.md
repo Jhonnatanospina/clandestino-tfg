@@ -53,7 +53,7 @@ Las figuras 2 y 3 resumen los diagramas; las versiones completas están en `docs
 
 ## 5.4 Clases y métodos principales
 
-La API se organiza en paquetes por capa y la app en pantallas, modelos de vista y repositorios. El repositorio tiene cinco carpetas:
+La API se organiza en paquetes por capa y la app en pantallas, modelos de vista y repositorios. El proyecto entero cabe en cinco carpetas:
 
 ```
 api/       http, servicio, repositorio, modelo, seguridad, herramientas

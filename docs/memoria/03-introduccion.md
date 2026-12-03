@@ -22,7 +22,7 @@ Según el Instituto Nacional de Estadística (INE), a 1 de enero de 2025 había 
 
 He revisado siete aplicaciones de reserva en sus webs oficiales (tabla 1). Las cuatro primeras están especializadas en belleza y barbería, y las tres últimas sirven para cualquier negocio de servicios. Ninguna combina el acceso por invitación, el cupo diario y la ausencia de cuotas y comisiones. Las que tienen escaparate público y las generalistas no encajaban con mi forma de trabajar. Calendly sí permite limitar las reservas diarias (Calendly, s. f.-a), así que mi aportación no es el límite en sí, sino combinarlo con la invitación y la aprobación del cliente.
 
-| Aplicación | Precio (web oficial, 30-09-2026) | Por qué no encaja |
+| Aplicación | Precio (web oficial) | Por qué no encaja |
 |---|---|---|
 | Booksy | 34,99 € + IVA al mes y comisiones | Enseña otras barberías a tus clientes |
 | Fresha | 19,95 € al mes y comisiones | Escaparate para captar clientes |

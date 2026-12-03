@@ -4,7 +4,7 @@
 
 El prototipo tiene tres piezas. La **app Android** está escrita en Java con vistas XML, Material 3 y el patrón MVVM, y funciona desde Android 8.0 (API 26). La **API REST**, en Java 21 sobre el servidor HTTP del JDK y sin frameworks, aplica las reglas del negocio y es la única que accede a **MySQL 9.7**, donde se guardan usuarios, invitaciones, horarios, excepciones y citas en cinco tablas.
 
-El **cliente** se registra con una invitación, espera a que lo aprueben, consulta sus citas y reserva dentro de las dos próximas semanas. El **barbero** aprueba o bloquea clientes, confirma o rechaza solicitudes, mira la agenda, registra si el cliente vino y crea citas a mano. También fija horarios, cupos, vacaciones y aperturas extra. Solo las citas pendientes y confirmadas ocupan hueco y cuentan para el cupo, así que cancelar o rechazar una cita libera su hora. Las pantallas se explican en el anexo II, y los estados y las restricciones en el III.
+El **cliente** se registra con una invitación, espera a que lo aprueben, consulta sus citas y reserva dentro de las dos próximas semanas. El **barbero** aprueba o bloquea clientes, confirma o rechaza solicitudes, mira la agenda, registra si el cliente vino y crea citas a mano. También fija horarios, cupos, vacaciones y aperturas extra. Solo las citas pendientes y confirmadas ocupan hueco y cuentan para el cupo, así que cancelar o rechazar una cita libera su hora. Las pantallas se explican en el anexo II, y los estados de una cita en el III.
 
 ## 4.2 Objetivo general
 

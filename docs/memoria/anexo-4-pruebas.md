@@ -1,6 +1,6 @@
 # Anexo IV. Casos de prueba manuales
 
-Las pruebas manuales las hice entre el 15 y el 17 de octubre de 2026 en un emulador con Android 16 (API 36), contra la API y la base de datos locales. El recorrido permitió corregir ocho fallos visuales. Las pruebas automáticas están en el apartado 7.5.
+Las pruebas manuales las hice entre el 15 y el 17 de octubre de 2026 en un emulador con Android 16 (API 36), contra la API y la base de datos locales. El recorrido permitió corregir ocho fallos visuales. Las pruebas automáticas están en el apartado 7.6.
 
 | Id | Caso | Resultado esperado | Resultado |
 |---|---|---|---|

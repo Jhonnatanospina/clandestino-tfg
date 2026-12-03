@@ -8,15 +8,15 @@ La API no usa ningún framework web. El servidor es el `HttpServer` que trae el 
 
 ## 7.2 Arquitectura
 
-El sistema tiene tres capas (figura 5). La app solo conoce la API, y la API entra en la base de datos con un usuario de MySQL que puede leer y modificar filas pero no crear ni borrar tablas.
-
-![Figura 5. Arquitectura](figuras/01-arquitectura-resumen.png "alto 5")
-
-*Figura 5. Arquitectura del sistema en tres capas. Fuente: elaboración propia.*
+El sistema tiene tres capas (figura 6). La app solo conoce la API, y la API entra en la base de datos con un usuario de MySQL que puede leer y modificar filas pero no crear ni borrar tablas.
 
 En la API, una petición entra por el `Enrutador`, que comprueba el token, el rol y el estado del usuario y llama al servicio, y este al repositorio. Si una regla no se cumple, el servicio lanza un `ErrorNegocio` con su código HTTP y el `Enrutador` lo convierte en un JSON con los campos `error` y `mensaje`, así que la app recibe siempre el mismo formato.
 
-La app sigue el patrón MVVM que recomienda Android (Android Developers, 2026c): cada pantalla observa un `ViewModel` que guarda el estado en `LiveData` y pide los datos a un repositorio que usa `ClienteApi` en un hilo secundario, porque Android no permite usar la red en el hilo de la interfaz (Android Developers, 2026b). El anexo III resume las clases de negocio; los diagramas completos están en `docs/diagramas`.
+La app sigue el patrón MVVM que recomienda Android (Android Developers, 2026c): cada pantalla observa un `ViewModel` que guarda el estado en `LiveData` y pide los datos a un repositorio que usa `ClienteApi` en un hilo secundario, porque Android no permite usar la red en el hilo de la interfaz (Android Developers, 2026b). La figura 4 (apartado 5.4) resume las clases de negocio y los diagramas completos están en `docs/diagramas`.
+
+![Figura 6. Arquitectura](figuras/01-arquitectura-resumen.png "alto 4.4")
+
+*Figura 6. Arquitectura del sistema en tres capas. Fuente: elaboración propia.*
 
 ## 7.3 Requisitos y seguridad
 
@@ -28,7 +28,19 @@ Para los de seguridad tomé como referencia OWASP MASVS 2.1.0 (OWASP Mobile Appl
 
 El caso más delicado aparece cuando dos clientes piden cita para el mismo día a la vez. El índice único impide dos citas activas a la misma hora (apartado 5.2), pero ningún índice cuenta filas, así que no puede impedir que se supere el cupo: si dos peticiones cuentan las citas del día al mismo tiempo, las dos ven sitio y las dos insertan.
 
-`ServicioCitas` lo resuelve con un bloque `synchronized` sobre un cerrojo por fecha guardado en un `ConcurrentHashMap`. Dentro van, en una sola transacción, la cuenta de citas activas, la inserción y el `COMMIT`. Las peticiones del mismo día se ponen en fila y las de días distintos no se esperan. Si aun así llegaran dos citas a la misma hora, MySQL las frena con el error 1062, que la API traduce a `409 hueco_ocupado`. La prueba `PruebaConcurrenciaCupo` lanza 5 hilos a la vez con un `CountDownLatch` y un repositorio «lento» que espera 300 ms después de contar, para favorecer la condición de carrera (tabla 4).
+`ServicioCitas` lo resuelve con un bloque `synchronized` sobre un cerrojo por fecha guardado en un `ConcurrentHashMap`. Dentro van, en una sola transacción, la cuenta de citas activas, la inserción y el `COMMIT`. Las peticiones del mismo día se ponen en fila y las de días distintos no se esperan. Si aun así llegaran dos citas a la misma hora, MySQL las frena con el error 1062, que la API traduce a `409 hueco_ocupado`. El núcleo está en `ServicioCitas`, donde el bloque `synchronized` toma el cerrojo de la fecha y, ya dentro de la transacción, se cuenta antes de insertar.
+
+```java
+synchronized (cerrojos.computeIfAbsent(fecha, f -> new Object())) {
+    return reservar(clienteId, fecha, hora);
+}
+// dentro de reservar(), en una sola transacción:
+if (citas.contarActivas(conexion, fecha) >= tramo.cupo()) {
+    throw new ErrorNegocio("dia_lleno", 409, "Ese día ya está completo.");
+}
+```
+
+La prueba `PruebaConcurrenciaCupo` lanza 5 hilos a la vez con un `CountDownLatch` y un repositorio «lento» que espera 300 ms después de contar, para favorecer la condición de carrera (tabla 6).
 
 | Caso | Resultado |
 |---|---|
@@ -36,13 +48,30 @@ El caso más delicado aparece cuando dos clientes piden cita para el mismo día 
 | Cupo 1, horas distintas, con `synchronized` | Se crea 1 cita y las otras 4 reciben `dia_lleno` |
 | Cupo 5, misma hora, sin `synchronized` | Se crea 1 cita y las otras 4 reciben `hueco_ocupado` gracias al índice único |
 
-*Tabla 4. Resultados de la prueba de concurrencia del cupo. Fuente: elaboración propia.*
+*Tabla 6. Resultados de la prueba de concurrencia del cupo. Fuente: elaboración propia.*
 
-El cerrojo vive en la memoria del proceso. Con dos copias de la API habría que llevar el bloqueo a la base de datos, por ejemplo con `SELECT ... FOR UPDATE` sobre una fila por fecha.
+El cerrojo vive en la memoria del proceso. Con dos copias de la API habría que llevar el bloqueo a la base de datos, por ejemplo con `SELECT ... FOR UPDATE` sobre una fila por fecha. La figura 7 recoge la secuencia completa de la reserva.
 
-## 7.5 Pruebas
+![Figura 7. Secuencia de la reserva](figuras/06-secuencia-resumen.png "alto 4.6")
 
-Las 144 pruebas automáticas y el recorrido manual en el emulador se resumen en la tabla 5.
+*Figura 7. Secuencia de la reserva: bloqueo por fecha, cuenta, inserción y confirmación. Fuente: elaboración propia.*
+
+## 7.5 Diario de desarrollo
+
+Llevé un diario durante todo el desarrollo. La tabla 7 resume los problemas que más me costaron y cómo los resolví, y el diario completo está en `docs/memoria/anexos-completos` del repositorio.
+
+| Fecha (2026) | Etapa | Problema y solución |
+|---|---|---|
+| 30-09 a 09-10 | Inicio y diseño | Cerré el alcance y dejé fuera métricas, nóminas y avisos. MySQL no tiene índices únicos parciales y lo resolví con la columna `hora_ocupada`. Una revisión de coherencia entre diagramas, mockups y requisitos encontró 12 fallos, como un mockup que enseñaba el precio al cliente, y los corregí antes de programar. |
+| 10-10 a 14-10 | API | `HttpServer` atiende en un solo hilo si no se le da un `Executor` y solo reparte por prefijo, lo que me obligó a escribir un `Enrutador` propio. La prueba de cinco hilos metió cinco citas en un día con cupo uno y me hizo entender la condición de carrera. |
+| 15-10 | App en el emulador | Recorrí el flujo completo con datos reales y aparecieron ocho fallos, como las horas pegadas a la izquierda porque el manifiesto tenía `supportsRtl="false"`. |
+| 16-10 y 17-10 | Cita a mano | Hice la primera función de la segunda fase. Lo más delicado fue el giro de pantalla, porque el diálogo tenía que conservar lo elegido sin que el desplegable filtrara la lista de clientes. |
+
+*Tabla 7. Diario de desarrollo resumido. Fuente: elaboración propia.*
+
+## 7.6 Pruebas
+
+Las 144 pruebas automáticas y el recorrido manual en el emulador se resumen en la tabla 8.
 
 | Conjunto | Qué comprueba | Resultado |
 |---|---|---|
@@ -51,6 +80,6 @@ Las 144 pruebas automáticas y el recorrido manual en el emulador se resumen en 
 | App, unitarias | Modelos desde JSON, calendario, fechas y validaciones | 26 de 26 en verde |
 | Recorrido manual en el emulador | Flujo completo de cliente y barbero, cita a mano, tema oscuro y cierre de sesión | Correcto, con 17 capturas |
 
-*Tabla 5. Resumen de las pruebas. Fuente: elaboración propia.*
+*Tabla 8. Resumen de las pruebas. Fuente: elaboración propia.*
 
 Las pruebas de integración usan una base de datos aparte y un reloj que se puede mover, para comprobar reglas como «no se puede pedir una hora pasada» sin depender de la hora real. Los casos manuales, con sus pasos y su resultado, están en el anexo IV. Lint no da errores. No llegué a hacer pruebas instrumentadas con Espresso ni a medir la consulta de huecos con `EXPLAIN`, y lo recojo como mejora en las conclusiones.

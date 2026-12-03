@@ -8,11 +8,11 @@ De Scrum (Schwaber y Sutherland, 2020) tomé la lista de trabajo por prioridad, 
 
 ## 6.2 Planificación y tareas
 
-Repartí el trabajo en las cuatro etapas que pide la guía (figura 4 y tabla 3). El diagrama resume el calendario registrado hasta el 17 de octubre de 2026, y el cierre discontinuo es la previsión inicial, pendiente de ajustar a la fecha de entrega.
+Repartí el trabajo en las cuatro etapas que pide la guía (figura 5 y tabla 4). El diagrama resume el calendario registrado hasta el 17 de octubre de 2026, y el cierre discontinuo es la previsión inicial, pendiente de ajustar a la fecha de entrega.
 
-![Figura 4. Diagrama de Gantt](figuras/08-gantt-resumen.png "alto 4.5")
+![Figura 5. Diagrama de Gantt](figuras/08-gantt-resumen.png "alto 4.5")
 
-*Figura 4. Diagrama de Gantt del proyecto. Fuente: elaboración propia.*
+*Figura 5. Diagrama de Gantt del proyecto. Fuente: elaboración propia.*
 
 | Etapa | Tareas | Horas |
 |---|---|---|
@@ -22,10 +22,27 @@ Repartí el trabajo en las cuatro etapas que pide la guía (figura 4 y tabla 3).
 | Cierre | Memoria, anexos, presentación y vídeo de la defensa | 18 |
 | **Total** | | **78** |
 
-*Tabla 3. Estimación de dedicación por etapas. Fuente: elaboración propia.*
+*Tabla 4. Estimación de dedicación por etapas. Fuente: elaboración propia.*
 
 Compaginé el proyecto con el trabajo, con unas 3 horas al día entre semana y entre 2 y 4 en total durante cada fin de semana, es decir, entre 17 y 19 horas semanales. Para unos 30 días eso da entre 74 y 82 horas, y la tabla usa 78 como estimación central. El reparto por etapas es aproximado, no sale de un registro horario. El diario de desarrollo, con los hitos por fechas y los problemas que más me enseñaron, está en el repositorio (`docs/memoria/anexos-completos`).
 
 ## 6.3 Control de versiones y copias de seguridad
 
 El proyecto está en el repositorio público https://github.com/Jhonnatanospina/clandestino-tfg, en la rama `main`. Las claves están en un `.env` excluido con `.gitignore` y solo se sube un `.env.example`. La base de datos se reconstruye desde `database/schema.sql` y `database/seed.sql`, pero eso no recupera las citas y los clientes añadidos después, así que antes de usar la aplicación con datos reales habrá que guardar exportaciones periódicas con `mysqldump` fuera de la carpeta de trabajo. Esa automatización queda para la segunda fase.
+
+## 6.4 Módulos del ciclo aplicados
+
+El proyecto toca casi todos los módulos del ciclo, y la tabla 5 indica dónde se aplica cada uno.
+
+| Módulo | Dónde se aplica |
+|---|---|
+| Programación multimedia y dispositivos móviles | Ciclo de vida, fragmentos, `RecyclerView`, `LiveData`, red en segundo plano y almacenamiento local |
+| Programación de servicios y procesos | Servidor HTTP, hilos, `synchronized`, `CountDownLatch`, PBKDF2 y HMAC |
+| Bases de datos | Modelo relacional, restricciones, índice único y transacciones |
+| Acceso a datos | JDBC, `PreparedStatement`, repositorios y JSON |
+| Programación | Clases, interfaces, `enum`, `record`, excepciones y colecciones |
+| Desarrollo de interfaces | Mockups, vistas XML, temas y validación |
+| Entornos de desarrollo | Android Studio, Gradle, JUnit, UML y lint |
+| Empresa e iniciativa emprendedora | Análisis de mercado (apartado 3.3) |
+
+*Tabla 5. Aplicación de los módulos del ciclo en el proyecto. Fuente: elaboración propia.*

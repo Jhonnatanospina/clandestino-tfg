@@ -508,9 +508,9 @@ class Capitulo:
                                     primera=SANGRIA, antes=240))
             return
         if self.modo == 'bibliografia' and not texto.startswith('[completar'):
-            # Sangría francesa y alineación izquierda; se mantiene el 1,15 ya adoptado.
+            # Sangría francesa y alineación izquierda, con el interlineado 1,5 que pide la normativa.
             self.xml.append(parrafo(en_linea(texto), izquierda=SANGRIA, colgante=SANGRIA,
-                                    interlineado=276, alineacion='left').replace('<w:pPr>', '<w:pPr><w:keepLines/>'))
+                                    interlineado=360, alineacion='left').replace('<w:pPr>', '<w:pPr><w:keepLines/>'))
             return
         if texto.startswith('[completar'):
             self.xml.append(parrafo(en_linea(texto), antes=120, despues=120))

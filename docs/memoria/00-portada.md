@@ -38,12 +38,14 @@ El índice del DOCX y del PDF se calcula a partir de los títulos reales. En mac
   - 6.1 Ciclo de vida
   - 6.2 Planificación y tareas
   - 6.3 Control de versiones y copias de seguridad
+  - 6.4 Módulos del ciclo aplicados
 - 7. Desarrollo
   - 7.1 Tecnologías y versiones
   - 7.2 Arquitectura
   - 7.3 Requisitos y seguridad
   - 7.4 Concurrencia: el cupo diario
-  - 7.5 Pruebas
+  - 7.5 Diario de desarrollo
+  - 7.6 Pruebas
 - 8. Conclusiones y proyección a futuro
   - 8.1 Cumplimiento de los objetivos
   - 8.2 Limitaciones
@@ -59,9 +61,7 @@ El índice del DOCX y del PDF se calcula a partir de los títulos reales. En mac
     - II.2 Barbero
   - Anexo III. Documentación técnica de diseño
     - III.1 Trazabilidad
-    - III.2 Diagramas de clases y de secuencia
-    - III.3 Estados de una cita y tablas
-    - III.4 Módulos del ciclo
+    - III.2 Estados de una cita
   - Anexo IV. Casos de prueba manuales
 
-El cuerpo contiene las figuras 1-5 y las tablas 1-6. Los anexos contienen las figuras II.1-II.8 y III.1-III.2, las tablas III.1-III.3 y la tabla IV.1. El diario se conserva en `anexos-completos/`, fuera de la memoria.
+El cuerpo contiene las figuras 1-7 y las tablas 1-9. Los anexos contienen las figuras II.1-II.8 y las tablas III.1 y IV.1. El diario se resume en el apartado 7.5 y se conserva completo en `anexos-completos/`.

@@ -1,6 +1,6 @@
 # Anexo III. Documentación técnica de diseño
 
-Este anexo resume la trazabilidad, las clases, la reserva y las tablas. Los diagramas completos están en `docs/diagramas` del repositorio.
+Este anexo resume la trazabilidad y los estados de una cita. Los diagramas completos están en `docs/diagramas` del repositorio.
 
 ## III.1 Trazabilidad
 
@@ -22,43 +22,6 @@ La tabla III.1 cubre RF-01 a RF-29 y la cita manual. RF-30 corresponde a `/api/s
 
 *Tabla III.1. Trazabilidad entre casos de uso, pantallas y requisitos. Fuente: elaboración propia.*
 
-## III.2 Diagramas de clases y de secuencia
-
-La figura III.1 resume las clases de negocio y sus dependencias. La figura III.2 muestra la reserva con bloqueo por fecha (apartado 7.4). Los nombres proceden del código.
-
-![Figura III.1](figuras/04-clases-resumen.png "alto 5.5")
-
-*Figura III.1. Diagrama de clases de negocio de la API. Fuente: elaboración propia.*
-
-![Figura III.2](figuras/06-secuencia-resumen.png "alto 5.8")
-
-*Figura III.2. Secuencia de la reserva: bloqueo por fecha, cuenta, inserción y confirmación. Fuente: elaboración propia.*
-
-## III.3 Estados de una cita y tablas
+## III.2 Estados de una cita
 
 Los estados son pendiente, confirmada, hecha, no vino, cancelada, rechazada y caducada. Solo los dos primeros ocupan hueco y cupo. La caducidad automática está pendiente.
-
-| Tabla | Qué guarda | Relaciones y restricciones principales |
-|---|---|---|
-| `usuarios` | Cuenta, contraseña protegida, rol, estado y precio | Usuario y teléfono únicos |
-| `invitaciones` | Código, estado y caducidad | `creada_por` y `usada_por` referencian `usuarios` |
-| `citas` | Fecha, horas, estado y precio | Cliente como clave foránea; fecha y hora ocupada únicas |
-| `horarios_semanales` | Tramo y cupo semanal | Un registro por día, del 1 al 7 |
-| `excepciones_dia` | Cierre o apertura en una fecha | Fecha única; `CHECK` de coherencia entre tipo y horas |
-
-*Tabla III.2. Tablas de la base de datos. Fuente: elaboración propia.*
-
-## III.4 Módulos del ciclo
-
-| Módulo | Dónde se aplica |
-|---|---|
-| Programación multimedia y dispositivos móviles | Ciclo de vida, fragmentos, `RecyclerView`, `LiveData`, red en segundo plano y almacenamiento local |
-| Programación de servicios y procesos | Servidor HTTP, hilos, `synchronized`, `CountDownLatch`, PBKDF2 y HMAC |
-| Bases de datos | Modelo relacional, restricciones, índice único y transacciones |
-| Acceso a datos | JDBC, `PreparedStatement`, repositorios y JSON |
-| Programación | Clases, interfaces, `enum`, `record`, excepciones y colecciones |
-| Desarrollo de interfaces | Mockups, vistas XML, temas y validación |
-| Entornos de desarrollo | Android Studio, Gradle, JUnit, UML y lint |
-| Empresa e iniciativa emprendedora | Análisis de mercado (apartado 3.3) |
-
-*Tabla III.3. Aplicación de los módulos del ciclo en el proyecto. Fuente: elaboración propia.*

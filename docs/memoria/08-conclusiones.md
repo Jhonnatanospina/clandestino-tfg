@@ -2,7 +2,7 @@
 
 ## 8.1 Cumplimiento de los objetivos
 
-Los cinco objetivos específicos se han cumplido en lo esencial (tabla 6).
+Los cinco objetivos específicos se han cumplido en lo esencial (tabla 9).
 
 | Objetivo | Cumplimiento |
 |---|---|
@@ -12,7 +12,7 @@ Los cinco objetivos específicos se han cumplido en lo esencial (tabla 6).
 | 4. App Android con MVVM | Cumplido: pantallas de cliente y barbero, con la red en hilos secundarios |
 | 5. Pruebas y recorrido en el emulador | Cumplido: 97 y 26 pruebas en verde y recorrido con capturas |
 
-*Tabla 6. Grado de cumplimiento de los objetivos. Fuente: elaboración propia.*
+*Tabla 9. Grado de cumplimiento de los objetivos. Fuente: elaboración propia.*
 
 ## 8.2 Limitaciones
 

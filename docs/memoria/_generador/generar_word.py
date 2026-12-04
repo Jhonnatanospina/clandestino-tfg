@@ -738,6 +738,8 @@ def generar(plantilla, salida):
 
     nucleo = partes['docProps/core.xml'].decode('utf-8')
     nucleo = re.sub(r'<dc:title>.*?</dc:title>|<dc:title/>', f'<dc:title>{escape(TITULO)}</dc:title>', nucleo)
+    nucleo = re.sub(r'<dc:creator>.*?</dc:creator>', '<dc:creator>Jhonnatan Ospina Henao</dc:creator>', nucleo)
+    nucleo = re.sub(r'<cp:lastModifiedBy>.*?</cp:lastModifiedBy>', '<cp:lastModifiedBy>Jhonnatan Ospina Henao</cp:lastModifiedBy>', nucleo)
     partes['docProps/core.xml'] = nucleo.encode('utf-8')
 
     with zipfile.ZipFile(salida, 'w', zipfile.ZIP_DEFLATED) as zs:
